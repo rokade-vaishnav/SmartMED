@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const c = require('../controllers/prescriptionController');
+const r = express.Router();
+r.use(protect);
+r.get('/', c.getPrescriptions);
+r.post('/', authorize('doctor'), c.createPrescription);
+r.get('/:id', c.getPrescription);
+r.put('/:id/share-pharmacy', authorize('doctor','patient'), c.shareWithPharmacy);
+module.exports = r;

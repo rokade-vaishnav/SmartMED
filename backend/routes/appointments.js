@@ -1,0 +1,11 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const c = require('../controllers/appointmentController');
+const r = express.Router();
+r.use(protect);
+r.get('/',                    c.getAppointments);
+r.post('/',                   c.bookAppointment);
+r.get('/slots/:doctorId',     c.getAvailableSlots);
+r.get('/:id',                 c.getAppointment);
+r.put('/:id',                 c.updateAppointment);
+module.exports = r;

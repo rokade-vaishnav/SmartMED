@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const c = require('../controllers/adminController');
+const r = express.Router();
+r.use(protect, authorize('admin'));
+r.get('/stats', c.getDashboardStats);
+r.get('/users', c.getUsers);
+r.put('/users/:id/toggle', c.toggleUserStatus);
+r.get('/appointments', c.getAllAppointments);
+module.exports = r;

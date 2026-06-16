@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const c = require('../controllers/doctorController');
+const r = express.Router();
+r.get('/',                 c.getDoctors);
+r.get('/specializations', c.getSpecializations);
+r.get('/my-patients', protect, authorize('doctor'), c.getMyPatients);
+r.get('/:id',             c.getDoctor);
+r.put('/profile', protect, authorize('doctor'), c.updateProfile);
+module.exports = r;
